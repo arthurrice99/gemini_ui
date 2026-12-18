@@ -1,0 +1,148 @@
+/* 1. Bottom layer: Background image */
+#galgame-bg-layer {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#galgame-bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 0.05) 0%,
+    rgba(15, 23, 42, 0.45) 28%,
+    rgba(15, 23, 42, 0.55) 50%,
+    rgba(15, 23, 42, 0.45) 72%,
+    rgba(15, 23, 42, 0.05) 100%
+  );
+}
+
+/* 2. Middle layer: Text area */
+model-response structured-content-container {
+  position: relative;
+  z-index: 1;
+  max-width: 760px !important;
+  margin-inline: auto !important;
+  background-color: rgba(15, 23, 42, 0.88) !important;
+  padding: 16px 22px !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(8px);
+}
+
+/* 3. Top overlay layer: Right character (still click-through) */
+#galgame-chara-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 0 24px 0 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#galgame-right-chara {
+  max-height: 80vh;
+  max-width: 26vw;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Keep outer containers transparent so the background shows through */
+bard-sidenav-container,
+bard-sidenav-content,
+.chat-history-scroll-container,
+main {
+  background-color: transparent !important;
+}
+
+/* Centered readable dark panel behind AI reply content */
+model-response structured-content-container {
+  max-width: 760px !important;
+  margin-inline: auto !important;
+  background-color: rgba(15, 23, 42, 0.88) !important; /* Adjust panel color & alpha */
+  padding: 16px 22px !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Base text color inside AI replies */
+model-response structured-content-container p,
+model-response structured-content-container li,
+model-response structured-content-container h1,
+model-response structured-content-container h2,
+model-response structured-content-container h3,
+model-response structured-content-container h4,
+model-response structured-content-container span {
+  color: #ffffff !important; /* Main text color */
+}
+
+/* Bold emphasis highlight */
+model-response structured-content-container strong,
+model-response structured-content-container b {
+  color: #ffffff !important; /* Bold highlight color */
+}
+
+/* Link highlight */
+model-response structured-content-container a {
+  color: #ffffff !important; /* Link highlight color */
+  text-decoration: underline;
+}
+
+/* Inline code highlight (skips fenced <pre> blocks) */
+model-response structured-content-container :not(pre) > code {
+  background-color: rgba(148, 163, 184, 0.22) !important;
+  color: #ffffff !important; /* Inline code text color */
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+}
+
+/* Make bottom prompt dock / footer area transparent so the background reaches down */
+input-container,
+.input-area-container,
+.bottom-container,
+footer {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Make response action icons & menu dots bright with a subtle pill behind them */
+model-response button,
+model-response mat-icon,
+model-response .mat-icon {
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+}
+
+/* 1. Make text/labels outside structured-content-container inside model-response light */
+model-response > :not(structured-content-container) p,
+model-response > :not(structured-content-container) span,
+model-response > :not(structured-content-container) div {
+  color: #f8fafc;
+}
+
+/* Dark card styling for the 3 suggestion cards (.elicitation-item) */
+button.elicitation-item,
+.elicitation-item {
+  background-color: rgba(47, 81, 158, 0.92) !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  color: #f8fafc !important;
+}
+
+.elicitation-item:hover {
+  background-color: rgba(75, 135, 231, 0.96) !important;
+}
+
+.elicitation-item .elicitation-label,
+.elicitation-item mat-icon {
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+}

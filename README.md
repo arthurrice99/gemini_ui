@@ -19,3 +19,9 @@ If you use different filenames or add extra expression/blink sprites later, upda
 3. Click **Load unpacked** and select the `gemini_ui` folder (the folder containing `manifest.json`).
 4. Open or refresh `https://gemini.google.com/`.
 5. If you edit `manifest.json`, `content.js`, `galgame-skin.css`, or swap PNGs in `assets/`, click the **Reload** icon on the extension card in `chrome://extensions`, then refresh Gemini.
+
+## Preview
+
+You can find resources from .apk files in steam games. You may need some tools to extract them. Reach me via LinkedIn if you have problems.
+
+![Gemini UI Demo](docs/demo8.png)
