@@ -1,0 +1,4 @@
+# Ignore image assets to avoid copyright/licensing issues
+*.png
+assets/*.png
+assets/**/*.png
