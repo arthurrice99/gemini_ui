@@ -1,5 +1,5 @@
 /* 1. Bottom layer: Background image */
-#galgame-bg-layer {
+#game-bg-layer {
   position: fixed;
   inset: 0;
   background-size: cover;
@@ -10,7 +10,7 @@
   z-index: -1;
 }
 
-#galgame-bg-layer::after {
+#game-bg-layer::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -37,7 +37,7 @@ model-response structured-content-container {
 }
 
 /* 3. Top overlay layer: Right character (still click-through) */
-#galgame-chara-wrap {
+#game-chara-wrap {
   position: fixed;
   inset: 0;
   display: flex;
@@ -48,7 +48,7 @@ model-response structured-content-container {
   z-index: 2;
 }
 
-#galgame-right-chara {
+#game-right-chara {
   max-height: 80vh;
   max-width: 26vw;
   object-fit: contain;

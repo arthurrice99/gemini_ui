@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Gemini Galgame Skin",
+  "name": "Gemini Game Skin",
   "version": "1.0",
   "content_scripts": [
     {
       "matches": ["https://gemini.google.com/*"],
-      "css": ["galgame-skin.css"],
+      "css": ["game-skin.css"],
       "js": ["content.js"]
     }
   ],

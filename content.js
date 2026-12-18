@@ -1,7 +1,7 @@
 (() => {
-  const BG_LAYER_ID = 'galgame-bg-layer';
-  const CHARA_LAYER_ID = 'galgame-chara-wrap';
-  const CHARA_ID = 'galgame-right-chara';
+  const BG_LAYER_ID = 'game-bg-layer';
+  const CHARA_LAYER_ID = 'game-chara-wrap';
+  const CHARA_ID = 'game-right-chara';
 
   const BG_ASSET_PATH = 'assets/bg.png';
   const CHARA_ASSET_PATH = 'assets/base_body.png';
@@ -30,7 +30,7 @@
 
       chara.addEventListener('load', () => {
         console.log(
-          '[Galgame Skin] Character loaded:',
+          '[Game Skin] Character loaded:',
           chara.naturalWidth,
           'x',
           chara.naturalHeight
@@ -38,7 +38,7 @@
       });
 
       chara.addEventListener('error', () => {
-        console.error('[Galgame Skin] Failed to load character image:', charaUrl);
+        console.error('[Game Skin] Failed to load character image:', charaUrl);
       });
 
       chara.src = charaUrl;
@@ -48,13 +48,13 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountGalgameOverlay, { once: true });
+    document.addEventListener('DOMContentLoaded', mountgameOverlay, { once: true });
   } else {
-    mountGalgameOverlay();
+    mountgameOverlay();
   }
 
   const observer = new MutationObserver(() => {
-    mountGalgameOverlay();
+    mountgameOverlay();
   });
 
   observer.observe(document.documentElement, {
